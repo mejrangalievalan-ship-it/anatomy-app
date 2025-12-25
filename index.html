@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Анатомия мышц</title>
+
+  <!-- model-viewer -->
+  <script type="module"
+    src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js">
+  </script>
+
+  <style>
+    body { margin: 0; background: #111; color: white; font-family: Arial; }
+
+    #menu {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #app { display: none; }
+
+    #buttons {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 10;
+    }
+
+    button {
+      padding: 10px;
+      cursor: pointer;
+      background-color: #333;
+      color: white;
+      border: none;
+      border-radius: 5px;
+    }
+
+    button:hover { background-color: #555; }
+
+    #info {
+      position: absolute;
+      right: 10px;
+      top: 10px;
+      background: #222;
+      padding: 10px;
+      display: none;
+      width: 220px;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div id="menu">
+  <h1>Анатомия человека</h1>
+  <button onclick="start()">▶ Запуск</button>
+</div>
+
+<div id="app">
+
+  <div id="buttons">
+    <button onclick="showSurface()">Поверхностные мышцы</button>
+    <button onclick="showDeep()">Глубинные мышцы</button>
+  </div>
+
+  <model-viewer
+    id="viewer"
+    src="muscles_surface.glb"
+    camera-controls
+    auto-rotate
+    background-color="#111"
+    style="width:100vw; height:100vh;">
+  </model-viewer>
+
+  <div id="info">
+    <h3 id="title"></h3>
+    <p id="text"></p>
+    <button onclick="closeInfo()">Закрыть</button>
+  </div>
+
+</div>
+
+<script>
+function start() {
+  document.getElementById("menu").style.display = "none";
+  document.getElementById("app").style.display = "block";
+}
+
+// Переключение слоёв
+function showSurface() { document.getElementById("viewer").src = "muscles_surface.glb"; }
+function showDeep() { document.getElementById("viewer").src = "muscles_deep.glb"; }
+
+// Инфо-панель по клику
+document.getElementById("viewer").addEventListener("click", (event) => {
+  // Пример: можно расширять по координатам или по выделению мышц
+  document.getElementById("info").style.display = "block";
+  document.getElementById("title").innerText = "Бицепс";
+  document.getElementById("text").innerText =
+    "Функция: сгибает руку в локтевом суставе.\nПрикрепление: плечо → локоть.";
+});
+
+function closeInfo() {
+  document.getElementById("info").style.display = "none";
+}
+</script>
+
+</body>
+</html>
